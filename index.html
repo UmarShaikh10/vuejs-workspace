@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .cross {
+        text-decoration: line-through;
+      }
+    </style>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <h1>App</h1>
+    <div id="app">
+      <!-- <p v-once>{{ appName }} : {{showDate()}}</p> -->
+      <!-- <button @click="increment">{{counter}}</button>
+      <div v-html="dynamicHtml" :[attr]="cls"></div> -->
+
+      <!-- ----------------------------- -->
+
+      <h3 v-bind:id="id" v-if="user === 0">No user</h3>
+      <h3 v-bind:id="id" v-else-if="user === 1">One user</h3>
+      <h3 v-bind:id="id" v-else-if="user < 0">In Negative</h3>
+      <h3 v-bind:id="id" v-else>Multiple users</h3>
+      <!-- <button @click="showName = !showName">Toggle Name</button> -->
+
+      <button @click="user++">Increase user</button>
+      <button @click="user--">Decrease user</button>
+
+      <ul>
+        <li v-for="(item,i) in cart">{{i+1}}. {{ item }}</li>
+      </ul>
+
+      <button @click="addToCart">Add to Cart</button>
+
+      <ul>
+        <li v-for="(v,k,i) in person" v-if="user">{{i + 1}}. {{k}} : {{v}}</li>
+      </ul>
+
+      <input type="text" v-model="newItem" />
+      Apple
+      <input type="checkbox" v-model="fruits" value="Apple" />
+      Banana
+      <input type="checkbox" v-model="fruits" value="Banana" />
+      Mango
+      <input type="checkbox" v-model="fruits" value="Mango" />
+      <br />
+      <hr />
+      <br />
+
+      <form @submit.prevent>
+        <input type="number" v-model="num" />
+
+        <button type="button" @click="Multiply(2)">2</button>
+        <button type="button" @click="Multiply(3)">3</button>
+        <button type="button" @click="Multiply(4)">4</button>
+
+<input type="text" v-model.number="a" />
+<input type="text" v-model.number="b" />
+{{total}}
+
+        <br /><br />
+        {{ num }}
+      </form>
+    </div>
+  </body>
+  <script src="app.js"></script>
+</html>
